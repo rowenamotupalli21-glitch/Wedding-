@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rodrick Samuel ❤️ Reena Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    background: #ffffff;
+    color: #333;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* TEXT STYLES */
+.names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 50px;
+}
+
+.subtitle {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.section {
+    padding: 60px 20px;
+}
+
+.card {
+    background: #fafafa;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    max-width: 400px;
+    margin: auto;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #c9a96e;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* ANIMATION */
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div id="guest" style="font-size:18px;"></div>
+    <div class="names">Rodrick Samuel ❤️ Reena</div>
+    <div class="subtitle">
+        By the Grace of God,<br>
+        We invite you to our wedding
+    </div>
+</div>
+
+<!-- BIBLE VERSE -->
+<div class="section fade">
+    <h2>✝️</h2>
+    <p>
+        “What God has joined together,<br>
+        let no one separate.”<br>
+        — Mark 10:9
+    </p>
+</div>
+
+<!-- DETAILS -->
+<div class="section fade">
+    <div class="card">
+        <h3>Wedding Details</h3>
+        <p>📅 26th May 2026</p>
+        <p>⏰ 10:00 AM</p>
+        <p>
+            📍 Hotel Best Western Ramachandra<br>
+            Gajuwaka, Visakhapatnam
+        </p>
+
+        <a class="btn" href="https://maps.google.com?q=Best+Western+Ramachandra+Visakhapatnam">
+            View Location
+        </a>
+    </div>
+</div>
+
+<!-- MESSAGE -->
+<div class="section fade">
+    <p>
+        Your presence will be a blessing<br>
+        as we begin our new life together ❤️
+    </p>
+</div>
+
+<!-- FOOTER -->
+<div class="section">
+    <p>With Love,<br>Rodrick & Reena</p>
+</div>
+
+<script>
+// Show guest name from link
+const params = new URLSearchParams(window.location.search);
+const guest = params.get("guest");
+
+if (guest) {
+    document.getElementById("guest").innerHTML = "Dear " + guest;
+}
+
+// Scroll animation
+const elements = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+    elements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 50) {
+            el.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
